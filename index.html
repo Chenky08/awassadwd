@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciudad en Movimiento · Práctica EB1 HCI</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <p class="marca">🚦 Ciudad en Movimiento</p>
+    <nav aria-label="Pantallas por segmento">
+      <ul class="menu">
+        <li><a href="#s1">1 · Hora punta</a></li>
+        <li><a href="#s2">2 · Movilidad reducida</a></li>
+        <li><a href="#s3">3 · Adulto mayor</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido" class="pantallas">
+
+    <!-- ===================== Pantalla 1 · Trabajador en hora punta ===================== -->
+    <section id="s1" class="celular" aria-labelledby="t1">
+      <p class="segmento">Segmento 1 · Trabajador en hora punta</p>
+      <div class="barra">
+        <h1 id="t1">Salir ahora</h1>
+        <span class="icono-barra" aria-label="Notificaciones" role="img">🔔</span>
+      </div>
+
+      <div class="contenido">
+        <p class="saludo">Hola, Ana · <span class="estado-ok">✓ Saldo S/ 20 actualizado</span></p>
+
+        <label class="etiqueta" for="destino1">¿A dónde vas?</label>
+        <input class="campo" id="destino1" type="search" placeholder="Escribe un destino">
+        <div class="chips" aria-label="Destinos frecuentes">
+          <button class="chip" type="button">🏠 Casa</button>
+          <button class="chip" type="button">💼 Trabajo</button>
+        </div>
+
+        <article class="tarjeta tarjeta-ia" aria-labelledby="ia1">
+          <p class="etiqueta-ia">⚡ Sugerido por IA</p>
+          <h2 id="ia1">Corte en Av. Grau: esta ruta te ahorra 12 min</h2>
+          <div class="acciones">
+            <button class="boton secundario" type="button" data-mensaje="Ruta actualizada: Bus 301 + Metro L1." data-salida="estado1">Cambiar ruta</button>
+            <button class="boton secundario" type="button" data-mensaje="Mantienes tu ruta habitual." data-salida="estado1">Mantener mi ruta</button>
+          </div>
+          <details class="porque">
+            <summary>¿Por qué veo esto?</summary>
+            <p>Hay tráfico detenido por un corte en Av. Grau. La sugerencia usa el estado del tránsito de los últimos 10 minutos y puede cambiar.</p>
+          </details>
+          <p class="estado" id="estado1" role="status"></p>
+        </article>
+
+        <div class="chips" role="group" aria-label="Ordenar rutas">
+          <button class="chip" type="button" aria-pressed="true">⏱ Más rápida</button>
+          <button class="chip" type="button" aria-pressed="false">💲 Más barata</button>
+          <button class="chip" type="button" aria-pressed="false">🚲 Más saludable</button>
+        </div>
+
+        <article class="tarjeta" aria-labelledby="r1">
+          <h2 id="r1">🚌 Bus 209 → 🚇 Metro L1</h2>
+          <p class="datos">38 min · S/ 3.50 · 1 transbordo</p>
+        </article>
+        <article class="tarjeta" aria-labelledby="r2">
+          <h2 id="r2">🚲 Bici + caminata</h2>
+          <p class="datos">25 min · esfuerzo medio · tramo iluminado</p>
+        </article>
+      </div>
+
+      <div class="zona-cta">
+        <button class="boton principal" type="button">Iniciar viaje</button>
+      </div>
+      <nav class="nav-inferior" aria-label="Secciones de la app">
+        <a href="#s1" aria-current="page"><span aria-hidden="true">🏠</span>Inicio</a>
+        <a href="#s1"><span aria-hidden="true">🗺</span>Rutas</a>
+        <a href="#s1"><span aria-hidden="true">⚠</span>Alertas</a>
+        <a href="#s1"><span aria-hidden="true">💳</span>Recargas</a>
+        <a href="#s1"><span aria-hidden="true">👤</span>Perfil</a>
+      </nav>
+    </section>
+
+    <!-- ===================== Pantalla 2 · Movilidad reducida ===================== -->
+    <section id="s2" class="celular" aria-labelledby="t2">
+      <p class="segmento">Segmento 2 · Persona con movilidad reducida</p>
+      <div class="barra">
+        <a class="volver" href="#s1" aria-label="Volver">‹</a>
+        <h1 id="t2">Ruta a Hospital Central</h1>
+      </div>
+
+      <div class="contenido">
+        <div class="chips" role="group" aria-label="Mis necesidades">
+          <button class="chip" type="button" aria-pressed="true">✓ Sin escaleras</button>
+          <button class="chip" type="button" aria-pressed="true">✓ Con ascensor</button>
+        </div>
+
+        <p class="aviso" role="note"><span aria-hidden="true">⚠</span> <strong>Desnivel de 15 cm en la salida A.</strong> Usa la salida B, que tiene rampa.</p>
+
+        <article class="tarjeta" aria-labelledby="e1">
+          <h2 id="e1">Estación Central</h2>
+          <p class="estado-ok">🛗 Ascensor: ✓ operativo</p>
+          <p class="datos">Actualizado hace 5 min</p>
+        </article>
+        <article class="tarjeta" aria-labelledby="e2">
+          <h2 id="e2">Estación Grau</h2>
+          <p class="estado-mal">Escalera mecánica: ✗ fuera de servicio</p>
+          <p class="datos">Te llevamos por el ascensor norte</p>
+        </article>
+
+        <article class="tarjeta tarjeta-ia" aria-labelledby="v2">
+          <p class="etiqueta-ia">🎤 Reportar por voz</p>
+          <h2 id="v2">«Ascensor malogrado en Grau»</h2>
+          <p>¿Lo envío?</p>
+          <div class="acciones">
+            <button class="boton secundario" type="button" data-mensaje="Reporte enviado. Gracias por avisar." data-salida="estado2">Enviar</button>
+            <button class="boton secundario" type="button" data-mensaje="Puedes corregir el texto antes de enviarlo." data-salida="estado2">Editar</button>
+            <button class="boton secundario" type="button" data-mensaje="Reporte cancelado. No se envió nada." data-salida="estado2">Cancelar</button>
+          </div>
+          <p class="estado" id="estado2" role="status"></p>
+        </article>
+        <div class="chips" aria-label="Otras formas de reportar">
+          <button class="chip" type="button">📷 Foto</button>
+          <button class="chip" type="button">✍ Escribir</button>
+        </div>
+      </div>
+
+      <div class="zona-cta">
+        <button class="boton principal" type="button">Iniciar ruta accesible</button>
+      </div>
+      <nav class="nav-inferior" aria-label="Secciones de la app">
+        <a href="#s2"><span aria-hidden="true">🏠</span>Inicio</a>
+        <a href="#s2" aria-current="page"><span aria-hidden="true">🗺</span>Rutas</a>
+        <a href="#s2"><span aria-hidden="true">⚠</span>Alertas</a>
+        <a href="#s2"><span aria-hidden="true">💳</span>Recargas</a>
+        <a href="#s2"><span aria-hidden="true">👤</span>Perfil</a>
+      </nav>
+    </section>
+
+    <!-- ===================== Pantalla 3 · Adulto mayor ===================== -->
+    <section id="s3" class="celular grande" aria-labelledby="t3">
+      <p class="segmento">Segmento 3 · Adulto mayor que planifica desde casa</p>
+      <div class="barra">
+        <a class="volver" href="#s2" aria-label="Volver">‹</a>
+        <h1 id="t3">Planifica tu viaje</h1>
+        <span class="paso">Paso 2 de 3</span>
+      </div>
+
+      <div class="contenido">
+        <h2 class="pregunta">¿A dónde quieres ir?</h2>
+        <div class="chips" aria-label="Tus lugares guardados">
+          <button class="chip" type="button">🏡 Casa de mi hija</button>
+          <button class="chip" type="button">🏥 Centro de salud</button>
+          <button class="chip" type="button">🛒 Mercado</button>
+        </div>
+
+        <label class="etiqueta" for="destino3">Escribe el lugar</label>
+        <input class="campo" id="destino3" type="text" placeholder="Ej.: Parque Kennedy">
+
+        <article class="tarjeta tarjeta-ia" aria-labelledby="a3">
+          <p class="etiqueta-ia">🎤 Asistente</p>
+          <h2 id="a3">Dime a dónde vas y te explico paso a paso</h2>
+          <div class="acciones">
+            <button class="boton secundario" type="button" data-mensaje="Repitiendo: dime a dónde vas." data-salida="estado3">Repetir</button>
+            <button class="boton secundario" type="button" data-mensaje="Listo, escribe el lugar en el campo de arriba." data-salida="estado3">Escribir</button>
+            <button class="boton secundario" type="button" data-mensaje="Te comunicamos con una persona de atención." data-salida="estado3">Hablar con una persona</button>
+          </div>
+          <p class="estado" id="estado3" role="status"></p>
+        </article>
+
+        <p class="nota"><strong>L1</strong> = Línea 1 del Metro (tren eléctrico).</p>
+
+        <label class="compartir">
+          <input type="checkbox">
+          📍 Compartir mi viaje con María <span class="datos">(solo durante este viaje)</span>
+        </label>
+      </div>
+
+      <div class="zona-cta dos">
+        <a class="boton secundario" href="#s3">Atrás</a>
+        <button class="boton principal" type="button">Siguiente</button>
+      </div>
+      <nav class="nav-inferior" aria-label="Secciones de la app">
+        <a href="#s3"><span aria-hidden="true">🏠</span>Inicio</a>
+        <a href="#s3" aria-current="page"><span aria-hidden="true">🧭</span>Mis viajes</a>
+        <a href="#s3"><span aria-hidden="true">❓</span>Ayuda</a>
+        <a href="#s3"><span aria-hidden="true">👤</span>Perfil</a>
+      </nav>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>Práctica del examen final de HCI for UX Design · Caso de estudio «Ciudad en Movimiento» (ficticio). Interfaz de demostración: no realiza viajes ni pagos reales.</p>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
